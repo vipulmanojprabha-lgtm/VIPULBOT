@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: vipul-x-trader-vip-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m bot.main
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        value: "6054005253"
+      - key: OWNER_USERNAME
+        value: myselfvipulkumar
+      - key: CHANNEL_ID
+        sync: false
+      - key: CHANNEL_TITLE
+        value: VIPUL X TRADER vip
+      - key: STORE_URL
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: CHANNELS_URL
+        sync: false
+      - key: SUPPORT_URL
+        value: https://t.me/myselfvipulkumar
+      - key: REJOIN_URL
+        sync: false
+      - key: WELCOME_VIDEO
+        value: ""
+      - key: AUTO_APPROVE_JOIN_REQUESTS
+        value: "false"
+      - key: DATABASE_PATH
+        value: /var/data/bot_data.sqlite3
+        
